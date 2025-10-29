@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>Login</h2>
+    {% if error %}<div style="color:red">{{ error }}</div>{% endif %}
+    <form method="post">{% csrf_token %}
+      <label>Username (Roll No)</label><br/>
+      <input name="username" /><br/>
+      <label>Password (Admission no)</label><br/>
+      <input type="password" name="password" /><br/>
+      <button type="submit">Login</button>
+    </form>
+    <a href="/register/">Register</a>
+  </body>
+</html>

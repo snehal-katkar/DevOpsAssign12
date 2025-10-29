@@ -1,0 +1,30 @@
+- name: Init Swarm on manager
+  hosts: manager
+  become: yes
+  tasks:
+    - name: Initialize swarm
+      shell: docker swarm init --advertise-addr $(hostname -I | awk "{print \$1}") || true
+      args: { executable: /bin/bash }
+    - name: Get worker join token
+      shell: docker swarm join-token -q worker
+      register: worker_token
+    - name: Register token for workers
+      set_fact: { swarm_worker_token: "{{ worker_token.stdout }}" }
+
+- name: Workers join swarm
+  hosts: workers
+  become: yes
+  vars:
+    manager_ip: "{{ hostvars[groups['manager'][0]].ansible_host | default(groups['manager'][0]) }}"
+  tasks:
+    - name: Join swarm
+      shell: docker swarm join --token {{ hostvars[groups['manager'][0]].swarm_worker_token }} {{ manager_ip }}:2377 || true
+
+- name: Deploy stack
+  hosts: manager
+  become: yes
+  tasks:
+    - name: Create overlay network
+      shell: docker network create --driver overlay --attachable app_net || true
+    - name: Deploy stack
+      shell: docker stack deploy -c /home/ubuntu/docker-compose.yml myapp

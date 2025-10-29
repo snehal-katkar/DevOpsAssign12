@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>{{ greeting }}</h2>
+    <form method="post" action="/logout/">{% csrf_token %}
+      <button type="submit">Logout</button>
+    </form>
+  </body>
+</html>

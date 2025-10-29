@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>Register</h2>
+    <form method="post">{% csrf_token %}
+      <label>Username (Roll No)</label><br/>
+      <input name="username" /><br/>
+      <label>Password (Admission no)</label><br/>
+      <input type="password" name="password" /><br/>
+      <button type="submit">Register</button>
+    </form>
+    <a href="/">Back to Login</a>
+  </body>
+</html>
